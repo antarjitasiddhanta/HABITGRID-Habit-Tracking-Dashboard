@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import {
+  Activity,
+  BarChart3,
   CheckCircle2,
   Flame,
   ListChecks,
@@ -43,6 +45,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     todayStr,
     completionLookup,
     toggleCompletion,
+    updateSettings,
     loadSampleData,
     clearSampleData,
   } = useHabits();
@@ -92,6 +95,101 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       todayEval.completedHabitIds.has(h.id)
     );
 
+  // Fresh Start view for new users (or after resetting all data)
+  if (activeHabits.length === 0) {
+    return (
+      <div className="space-y-6 max-w-5xl mx-auto py-4">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              Welcome to HABITGRID
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Your workspace is clean and ready. Create your first daily or weekly habit to start
+              tracking streaks, completion trends, and your annual contribution grid—saved privately
+              in your browser.
+            </p>
+          </div>
+
+          <div className="mt-6 max-w-sm">
+            <label
+              htmlFor="welcome-name-input"
+              className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5"
+            >
+              Personalize your greeting (optional)
+            </label>
+            <input
+              id="welcome-name-input"
+              type="text"
+              value={data.settings.userName}
+              maxLength={40}
+              placeholder="Your name..."
+              onChange={(e) => updateSettings({ userName: e.target.value })}
+              className="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            />
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenAddHabit}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              Create Your First Habit
+            </button>
+            <button
+              type="button"
+              onClick={loadSampleData}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+            >
+              <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              Preview Sample Data
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+              <ListChecks className="w-4 h-4" />
+            </div>
+            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+              Daily & Weekly Routines
+            </h3>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Schedule habits for specific weekdays or set flexible weekly targets from 1 to 7 times per week.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <div className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <Activity className="w-4 h-4" />
+            </div>
+            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+              Annual Activity Heatmap
+            </h3>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Every completed check-in builds your 365-day contribution graph without fabricated history.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <div className="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+              <BarChart3 className="w-4 h-4" />
+            </div>
+            <h3 className="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+              Real-Time Streaks & Stats
+            </h3>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              Track individual habit streaks, overall consistency, weekly comparisons, and monthly trends.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Sample Mode Banner */}
@@ -110,39 +208,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           >
             Clear Sample Data
           </button>
-        </div>
-      )}
-
-      {/* First-Launch Welcome Card (only when user has 0 habits) */}
-      {activeHabits.length === 0 && (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
-              Build consistent daily and weekly routines
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              No habits yet. Start building your routine by creating your first habit, or load
-              an optional sample dataset to preview streaks, calendars, and the annual contribution graph.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenAddHabit}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors whitespace-nowrap"
-            >
-              <Plus className="w-4 h-4" />
-              Create First Habit
-            </button>
-            <button
-              type="button"
-              onClick={loadSampleData}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
-            >
-              <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-              Try Sample Data
-            </button>
-          </div>
         </div>
       )}
 

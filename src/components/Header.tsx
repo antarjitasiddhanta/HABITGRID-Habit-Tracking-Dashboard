@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, Check, Menu, Plus, Search, X } from 'lucide-react';
+import { Bell, Check, Menu, Plus, Search, User, X } from 'lucide-react';
 import { useHabits } from '../context/HabitContext';
 import { NavSection } from '../types/habit';
 import { formatDisplayDate, getGreeting } from '../utils/dateUtils';
@@ -34,7 +34,6 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { data, todayStr, completionLookup, toggleCompletion } = useHabits();
   const [notifOpen, setNotifOpen] = useState(false);
-  const [avatarError, setAvatarError] = useState(false);
   const notifRef = useRef<HTMLDivElement | null>(null);
 
   const greeting = getGreeting();
@@ -92,7 +91,9 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="tabular-nums font-mono">{formattedToday}</span>
             </div>
             <h1 className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 truncate">
-              {greeting}, {data.settings.userName}
+              {data.settings.userName.trim()
+                ? `${greeting}, ${data.settings.userName.trim()}`
+                : greeting}
             </h1>
             {data.settings.motivationalMessages && (
               <p className="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -208,25 +209,26 @@ export const Header: React.FC<HeaderProps> = ({
             <span>Add Habit</span>
           </button>
 
-          {/* Profile Avatar */}
+          {/* Profile / Settings Shortcut */}
           <button
             type="button"
             onClick={() => onNavigate('settings')}
             title="Profile & Settings"
-            className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-indigo-600"
+            aria-label="Profile and Settings"
+            className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden shrink-0 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-colors focus-visible:outline-2 focus-visible:outline-indigo-600"
           >
-            {!avatarError ? (
-              <img
-                src="/src/assets/images/avatar_profile_user_1796219226462.jpg"
-                alt={data.settings.userName}
-                referrerPolicy="no-referrer"
-                onError={() => setAvatarError(true)}
-                className="w-full h-full object-cover"
-              />
-            ) : (
+            {data.settings.userName.trim() ? (
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                {data.settings.userName.slice(0, 2).toUpperCase()}
+                {data.settings.userName
+                  .trim()
+                  .split(/\s+/)
+                  .map((part) => part[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase()}
               </span>
+            ) : (
+              <User className="w-4 h-4" />
             )}
           </button>
         </div>

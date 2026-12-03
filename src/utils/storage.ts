@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   dateFormat: 'MMM d, yyyy',
   motivationalMessages: true,
   compactLayout: false,
-  userName: 'Alex Morgan',
+  userName: '',
 };
 
 export function createInitialAppData(): AppData {
@@ -228,7 +228,9 @@ export function validateImportedData(raw: unknown): {
         ? rawSettings.compactLayout
         : DEFAULT_SETTINGS.compactLayout,
     userName:
-      typeof rawSettings.userName === 'string' && rawSettings.userName.trim()
+      typeof rawSettings.userName === 'string' &&
+      rawSettings.userName.trim() &&
+      !(habits.length === 0 && completions.length === 0 && rawSettings.userName.trim() === 'Alex Morgan')
         ? rawSettings.userName.trim()
         : DEFAULT_SETTINGS.userName,
   };

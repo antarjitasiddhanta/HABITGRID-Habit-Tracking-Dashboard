@@ -133,9 +133,10 @@ export const SettingsPanel: React.FC = () => {
               id="settings-username"
               type="text"
               value={data.settings.userName}
+              placeholder="Enter your name (optional)"
               maxLength={40}
               onChange={(e) => updateSettings({ userName: e.target.value })}
-              className="w-full max-w-sm px-3.5 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="w-full max-w-sm px-3.5 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
             />
           </div>
         </div>
