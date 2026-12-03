@@ -8,8 +8,12 @@ A modern, local-first personal productivity and habit-tracking dashboard built w
 
 ## Key Features
 
+### Fresh-Start Onboarding
+- **Clean Workspace for New Users:** Every first-time visitor starts with an empty routine, neutral greeting, and a focused onboarding screen—never pre-filled with someone else's profile, history, or empty `0%` charts.
+- **Optional Personalization & Preview Mode:** Optionally enter your display name right on the welcome screen, create your first habit immediately, or toggle **Preview Sample Data** (removable in one click) to explore the full dashboard first.
+
 ### Dashboard Overview
-- **Live Summary Metrics:** Displays active habits, daily completions (`completed / total`), overall consistency streak, and today's completion rate with real-time updates.
+- **Live Summary Metrics:** Displays active habits, daily completions (`completed / total`), overall consistency streak, and today's completion rate with real-time updates once your first habit is added.
 - **Today's Habits Checklist:** Lists scheduled daily routines and active weekly targets with one-click completion, instant undo, inline streak indicators, and a completion banner when all daily goals are met.
 - **Daily Progress Indicator:** Circular SVG progress gauge tracking completed vs. remaining scheduled habits for the current day.
 - **Weekly Overview Chart:** Interactive Monday–Sunday (or Sunday–Saturday) bar chart powered by Recharts with week-to-week navigation and weekly average completion rate.
@@ -33,7 +37,7 @@ A modern, local-first personal productivity and habit-tracking dashboard built w
 ### Personalization & Data Portability
 - **Themes & Preferences:** Switch between Light, Dark, and System themes, configure week start day (Monday or Sunday), select date formats, toggle compact layout density, and customize your display name.
 - **Local-First Persistence:** Automatically saves all habits, categories, completion logs, and preferences to browser `localStorage` (`habitgrid_data_v1`) with cross-tab synchronization.
-- **JSON Backup & Restore:** Export your complete dataset as a `.json` file, validate and import backups with confirmation, reset local storage, or explore with an optional Sample Data mode.
+- **JSON Backup & Restore:** Export your complete dataset as a `.json` file, validate and import backups with confirmation, or reset local storage cleanly at any time.
 
 ---
 
