@@ -1,0 +1,6 @@
+{
+  "name": "HABITGRID",
+  "description": "Personal habit tracking dashboard for building daily routines, tracking streaks, and visualizing annual consistency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
